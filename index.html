@@ -1,68 +1,120 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173b47">
-<title>Module 3 Vocabulary Test | Brooklyn School of English</title>
-<link rel="stylesheet" href="styles.css">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Daria English School</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#f4f5f2;
+  --paper-deep:#e9edf0;
+  --ink:#102b46;
+  --ink-soft:#465b6d;
+  --ink-faint:#7c8b97;
+  --rule:#ccd5dc;
+  --blue:#123d66;
+  --orange:#ed7a3a;
+  --display:"Bodoni Moda",serif;
+  --body:"Karla",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:var(--body);background:var(--paper);color:var(--ink)}
+.page{min-height:100vh;display:flex;flex-direction:column}
+.shell{width:min(1100px,calc(100% - 40px));margin:0 auto}
+header{border-bottom:1px solid var(--rule)}
+.header-inner{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.site-name{font-family:var(--display);font-size:1.35rem;font-weight:500;color:var(--blue)}
+.site-note{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+main{flex:1;display:flex;align-items:center;padding:70px 0 90px}
+.home{width:100%}
+.intro{max-width:760px;margin:0 auto 44px;text-align:center}
+.eyebrow{display:block;margin-bottom:12px;color:var(--orange);font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+h1{margin:0 0 16px;font-family:var(--display);font-size:clamp(3rem,7vw,5.4rem);font-weight:400;line-height:.98;color:var(--blue)}
+.intro p{max-width:610px;margin:0 auto;color:var(--ink-soft);font-size:1.05rem;line-height:1.65}
+.choice-grid{width:min(820px,100%);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.choice-panel{min-height:250px;padding:30px;border:1px solid var(--rule);background:rgba(255,255,255,.58);display:flex;flex-direction:column;justify-content:space-between;cursor:default;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.choice-panel:hover{transform:translateY(-2px);border-color:rgba(18,61,102,.45);background:rgba(255,255,255,.78)}
+.panel-label{color:var(--orange);font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase}
+.choice-panel h2{margin:20px 0 10px;font-family:var(--display);font-size:clamp(2rem,4vw,3rem);font-weight:400;line-height:1.05;color:var(--blue)}
+.choice-panel p{margin:0;color:var(--ink-soft);line-height:1.55}
+.panel-footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;color:var(--ink-faint);font-size:.82rem}
+.inactive{text-transform:uppercase;letter-spacing:.08em;font-size:.68rem}
+footer{border-top:1px solid var(--rule)}
+.footer-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--ink-faint);font-size:.82rem}
+@media(max-width:760px){
+  main{align-items:flex-start;padding-top:50px}
+  .choice-grid{grid-template-columns:1fr}
+  .choice-panel{min-height:210px}
+}
+@media(max-width:520px){
+  .shell{width:min(100% - 28px,1100px)}
+  .intro{text-align:left}
+  .header-inner,.footer-inner{align-items:flex-start;flex-direction:column;justify-content:center;padding:18px 0}
+}
+</style>
 </head>
 <body>
-<div class="shell">
-<header class="topbar">
-  <a class="brand" href="#" aria-label="Brooklyn School of English testing portal">
-    <span class="brand-mark">B<span>.</span></span><span class="brand-copy"><strong>BROOKLYN</strong><small>SCHOOL OF ENGLISH</small></span>
-  </a>
-  <div id="account" class="account" hidden><span id="account-name" class="account-name"></span><button id="logout" type="button" class="button button-ghost button-sm">Log out</button></div>
+<div class="page">
+
+<header>
+  <div class="shell header-inner">
+    <div class="site-name">Daria English School</div>
+    <div class="site-note">New York</div>
+  </div>
 </header>
-<main id="app" aria-live="polite">
-<section id="loading-view" class="auth-screen"><div><div class="spinner" aria-hidden="true"></div><p>Loading your test portal…</p></div></section>
-<section id="setup-view" class="auth-screen" hidden>
- <div class="auth-card"><div class="eyebrow">SETUP NEEDED</div><h1>Connect the BSE test portal</h1>
- <p>Student login and secure grade recording require the Supabase configuration in <code>config.js</code> and the Module 3 SQL setup files.</p><p class="muted">This is not a working student login yet. See the included setup instructions.</p></div>
-</section>
-<section id="auth-view" class="auth-screen" hidden>
- <div class="auth-intro"><div class="eyebrow">BSE ASSESSMENTS</div><h1>Ready to show what you know?</h1>
- <p>Module 3 vocabulary · B2+. Sign in to access your personal timed assessment.</p>
- <p class="muted">New attempts: December 15, 2026, 12:00 PM–10:00 PM EST. Students who begin before closing receive their full test time.</p>
- <div class="feature-row"><span>46 questions</span><span>50 minutes (standard)</span><span>One attempt</span></div></div>
- <div class="auth-card"><div class="tabs" role="tablist" aria-label="Account options"><button id="tab-login" class="tab active" type="button" aria-selected="true">Sign in</button><button id="tab-signup" class="tab" type="button" aria-selected="false">Create account</button></div>
- <form id="login-form" class="stack"><label for="login-email">Email address</label><input id="login-email" type="email" autocomplete="email" required placeholder="student@example.com"><label for="login-password">Password</label><input id="login-password" type="password" autocomplete="current-password" required placeholder="Your password"><button class="button button-primary full" type="submit">Sign in <span>→</span></button><button type="button" class="text-button" id="forgot-password">Forgot password?</button></form>
- <form id="signup-form" class="stack" hidden><label for="signup-name">Your full name</label><input id="signup-name" autocomplete="name" required minlength="3" maxlength="100" placeholder="First and last name"><label for="signup-email">Email address</label><input id="signup-email" type="email" autocomplete="email" required placeholder="student@example.com"><label for="signup-password">Create a password</label><input id="signup-password" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters"><button class="button button-primary full" type="submit">Create student account</button><p class="fine-print">Your teacher can see your name, test responses and recorded grade. Use your real name.</p></form>
- <form id="recovery-form" class="stack" hidden><h2>Set a new password</h2><label for="recovery-password">New password</label><input id="recovery-password" type="password" autocomplete="new-password" minlength="8" required><button class="button button-primary full" type="submit">Save new password</button></form></div>
-</section>
-<section id="student-view" class="content-screen" hidden>
- <div class="page-heading"><div><div class="eyebrow">EAP 2 · MODULE 3</div><h1>Vocabulary Test</h1><p>Environment, sustainability &amp; evolution · B2+</p></div><div class="heading-meta"><div class="meta-value">46<span> questions</span></div><div>42 auto-marked · 4 teacher-reviewed</div></div></div>
- <div id="student-result" hidden></div>
- <div id="start-screen" class="start-card" hidden>
-  <div class="eyebrow">READ BEFORE STARTING</div><h2>Your timed assessment</h2>
-  <div class="start-stats"><div><strong id="allowed-time">50</strong><span>minutes</span></div><div><strong>46</strong><span>questions</span></div><div><strong>1</strong><span>attempt</span></div></div>
-  <p>The timer starts when you press <strong>Begin test</strong>. It will continue if you refresh, close the page, or sign out. Answers are saved to your account as you work. When time runs out, saved answers will be submitted automatically. Unanswered questions receive zero points.</p>
-  <p>Questions appear one at a time. You can go back to earlier questions before submitting. Different students may receive different questions. Correct answers are not shown after submission.</p>
-  <p id="test-window-status" role="status" aria-live="polite">Checking the Module 3 opening time…</p>
-  <button id="check-availability" type="button" class="button button-outline button-sm" hidden>Check availability</button>
-  <label class="honesty"><input type="checkbox" id="honesty-check"><span>I confirm that I will complete this test independently, without dictionaries, AI tools, translation apps, outside websites, or assistance from another person.</span></label>
-  <button id="begin-test" type="button" class="button button-primary" disabled>Begin test →</button>
- </div>
- <div id="quiz-area" hidden>
-  <div class="timer-strip"><div><span class="eyebrow">TIME REMAINING</span><strong id="countdown" class="countdown" aria-live="off">50:00</strong></div><div class="timer-notice">The timer is server-enforced and cannot be paused.</div><button id="finish-early" class="button button-outline button-sm" type="button">Finish test</button></div>
-  <div class="progress-panel"><span id="progress-label">0 of 46 answered</span><span id="progress-pct">0%</span><div class="progress-track"><div id="progress-fill"></div></div></div>
-  <form id="quiz-form" novalidate>
-    <div id="questions-container"></div>
-    <div class="question-nav"><button class="button button-outline" type="button" id="prev-question">← Previous</button><div class="question-position" id="question-position">Question 1 of 46</div><button class="button button-primary" type="button" id="next-question">Next question →</button><button class="button button-primary" type="submit" id="submit-test" hidden>Submit test →</button></div>
-  </form>
-  <p class="fine-print">Your latest answer is saved automatically. The test submits at the deadline even if you have unanswered questions.</p>
- </div>
-</section>
-<section id="teacher-view" class="content-screen" hidden>
- <div class="page-heading"><div><div class="eyebrow">BSE · TEACHER DASHBOARD</div><h1>Class Results</h1><p>Module 3 · B2+ Vocabulary Test</p><p class="muted">New attempts: Dec 15, 2026 · 12:00 PM–10:00 PM EST. Late starters retain their full time allowance.</p></div><button class="button button-outline" id="export-csv" type="button">Export grade report (CSV)</button></div>
- <div id="teacher-stats" class="stat-row"></div><div id="teacher-results" class="table-card"></div><div id="review-panel" hidden></div>
-</section>
-<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<main>
+  <div class="shell home">
+
+    <section class="intro">
+      <span class="eyebrow">English Learning</span>
+      <h1>Choose your learning space</h1>
+      <p>Two learning environments, designed for different goals and different stages of your English.</p>
+    </section>
+
+    <section class="choice-grid">
+
+      <div class="choice-panel" aria-disabled="true">
+        <div>
+          <span class="panel-label">Advanced English</span>
+          <h2>Advanced Booster</h2>
+          <p>Advanced English practice, exam preparation, speaking, vocabulary, and skill development.</p>
+        </div>
+        <div class="panel-footer">
+          <span>Advanced Booster</span>
+          <span class="inactive">Coming soon</span>
+        </div>
+      </div>
+
+      <div class="choice-panel" aria-disabled="true">
+        <div>
+          <span class="panel-label">English in New York</span>
+          <h2>Brooklyn School of English</h2>
+          <p>Practical English for studying, living, working, and building confidence in New York.</p>
+        </div>
+        <div class="panel-footer">
+          <span>Brooklyn School of English</span>
+          <span class="inactive">Coming soon</span>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
 </main>
-<footer class="footer"><span>Brooklyn School of English · Student assessments</span><span>Private submissions · Server-side grading</span></footer>
+
+<footer>
+  <div class="shell footer-inner">
+    <span>© 2026 Daria English School</span>
+    <span>New York</span>
+  </div>
+</footer>
+
 </div>
-<script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="app.js?v=dec15-window"></script>
-</body></html>
+</body>
+</html>
