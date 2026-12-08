@@ -1,6 +1,6 @@
-// Copy public Supabase config from the existing, working Module 2 config.js.
-// Use a publishable key only. Never put secret keys in this public file.
+// Replace these public project values before publishing. This key is safe for
+// browser use ONLY with RLS enabled. Never enter a service_role or secret key.
 window.BSE_CONFIG = {
-  url: "YOUR_SUPABASE_URL",
-  publishableKey: "YOUR_SUPABASE_PUBLISHABLE_KEY"
+  url: "https://chherugqvlizjbobeutp.supabase.co",
+  publishableKey: "sb_publishable__-X9o1c_PA4APUzNleBF1Q_l6c_LDP7"
 };
