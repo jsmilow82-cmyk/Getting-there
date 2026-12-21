@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Let Them Wonder About You — Interactive Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#7c6bb8;--purple-dark:#5f4fa1;--purple-light:#e3def5;--teal:#3f9d9a;--teal-dark:#2d7c79;--teal-light:#d4ebea;--coral:#e8705f;--coral-dark:#c55444;--coral-light:#fae0dc;--ink:#2b2b3a;--soft:#f4f6f9;--bg:#f8f9fc;--success:#5cb85c;--error:#d9534f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter','Segoe UI',-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;padding-bottom:150px;-webkit-font-smoothing:antialiased}
+body.dragging-on{user-select:none;-webkit-user-select:none;cursor:grabbing}
+a{color:var(--teal);text-decoration:none}
+.header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(124,107,184,.1);padding:12px 24px;display:flex;align-items:center;gap:16px;box-shadow:0 4px 20px rgba(124,107,184,.04)}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}.logo{width:44px;height:44px}
+.brand-text{line-height:1.2}.brand-text b{display:block;color:var(--purple);font-size:18px;font-weight:800}.brand-text span{display:block;color:var(--teal);font-size:12px;font-weight:600}
+.nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;flex:1 1 auto}
+.nav a{padding:6px 14px;border-radius:999px;background:var(--soft);color:var(--purple);font-weight:600;font-size:13px;transition:.2s;white-space:nowrap}
+.nav a:hover{background:var(--purple);color:#fff}.nav a.links-btn{background:var(--teal-light);color:var(--teal-dark)}.nav a.links-btn:hover{background:var(--teal);color:#fff}
+.progress-wrap{display:flex;align-items:center;gap:12px;flex-shrink:0;margin-left:auto}
+.progress-bar{width:140px;height:8px;background:var(--purple-light);border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--teal));width:0;transition:width .5s}
+.score-badge{background:var(--purple);color:#fff;padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap}
+.cover-wrap{padding:24px 24px 12px}
+.cover-card{max-width:880px;margin:0 auto;background:#fff;border-radius:24px;overflow:hidden;border:1px solid rgba(124,107,184,.08);box-shadow:0 12px 40px rgba(124,107,184,.08);height:400px;display:flex;flex-direction:column}
+.cover-img{flex:0 0 62%;background:#cfc9ec;overflow:hidden}.cover-img svg{display:block;width:100%;height:100%}
+.cover-text{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px 32px;text-align:center}
+.cover-brand{color:var(--teal);font-weight:800;font-size:14px;letter-spacing:.15em;text-transform:uppercase}
+.cover-text h1{color:var(--purple);font-size:34px;font-weight:800;line-height:1.15;letter-spacing:-.02em}.cover-text p{color:#6b7280;font-size:16px;font-weight:500}
+.container{max-width:920px;margin:0 auto;padding:24px}
+.section{margin-bottom:48px;scroll-margin-top:100px}
+.section-title{font-size:24px;font-weight:800;color:var(--purple);margin-bottom:20px;display:flex;align-items:center;gap:14px;letter-spacing:-.02em}
+.num{background:var(--purple);color:#fff;width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0}
+.banner{width:100%;height:auto;display:block;border-radius:20px;margin:16px 0 20px}
+.instruction{background:var(--teal-light);border-left:4px solid var(--teal);padding:14px 18px;border-radius:12px;margin-bottom:20px;font-size:15px;color:var(--teal-dark);font-weight:500}
+.card{background:#fff;border-radius:20px;padding:24px;box-shadow:0 4px 24px rgba(124,107,184,.06);margin-bottom:24px;border:1px solid rgba(124,107,184,.08)}
+.card.warm{border-left:5px solid var(--coral)}.card h3{color:var(--teal);font-size:19px;font-weight:700;margin-bottom:16px}
+.card.correct{border-color:var(--success)}.card.incorrect{border-color:var(--error)}
+.card-actions{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px dashed rgba(124,107,184,.2);flex-wrap:wrap}
+.btn{padding:10px 20px;border-radius:12px;border:none;font-weight:600;font-size:14px;cursor:pointer;transition:.2s;font-family:inherit;display:inline-flex;align-items:center;gap:8px}
+.btn-small{padding:8px 16px;font-size:13.5px;border-radius:10px}
+.btn-check{background:var(--teal);color:#fff}.btn-check:hover{background:var(--teal-dark)}
+.btn-resetcard{background:var(--coral-light);color:var(--coral-dark)}.btn-resetcard:hover{background:var(--coral);color:#fff}
+.btn-showanswers{background:var(--soft);color:var(--purple);border:1px solid rgba(124,107,184,.15)}.btn-showanswers.active{background:var(--purple);color:#fff}
+.card-score{margin-left:auto;font-weight:700;font-size:14px;color:var(--purple)}.card-score.good{color:var(--success)}.card-score.bad{color:var(--error)}
+.links{display:flex;flex-wrap:wrap;gap:12px}.links a{display:inline-flex;padding:10px 18px;border-radius:12px;background:var(--teal);color:#fff;font-weight:600;font-size:14px;transition:.2s}
+.links a:hover{transform:translateY(-2px)}.links a.alt{background:var(--coral)}.links a.pur{background:var(--purple)}
+.idea-box{width:100%;min-height:120px;border:2px solid var(--purple-light);border-radius:14px;padding:14px 16px;font:inherit;font-size:15px;outline:none;resize:vertical;background:#fff;color:var(--ink)}
+.idea-box:focus{border-color:var(--purple)}
+.submit-steps{background:var(--soft);border-radius:12px;padding:14px 18px;margin:16px 0 14px;display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px}
+.submit-step{display:flex;align-items:flex-start;gap:8px;flex:1 1 180px;min-width:180px}
+.step-num{background:var(--purple);color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0}
+.step-text{font-weight:500;line-height:1.4}.step-text b{color:var(--purple-dark)}
+.submit-wrap{margin-top:14px;display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.submit-btn{padding:12px 22px;font-size:15px;border-radius:12px;background:var(--purple);color:#fff;font-weight:600;border:none;cursor:pointer;font-family:inherit;box-shadow:0 4px 16px rgba(124,107,184,.3);white-space:nowrap}
+.submit-btn:hover:not(:disabled){background:var(--purple-dark)}.submit-btn:disabled{background:#cbd5e0;color:#8a8a8a;cursor:not-allowed;box-shadow:none;white-space:normal}
+.stream-info{background:var(--teal-light);border-left:4px solid var(--teal);padding:10px 16px;border-radius:10px;flex:1;min-width:240px;color:var(--teal-dark);font-size:13.5px;font-weight:600}
+.stream-info .dates{font-weight:500;color:var(--ink)}.stream-info.ended{background:var(--coral-light);border-left-color:var(--coral);color:var(--coral-dark)}
+.toast{position:fixed;bottom:110px;right:24px;background:#fff;border-left:5px solid var(--success);border-radius:12px;padding:14px 18px;box-shadow:0 10px 40px rgba(0,0,0,.18);max-width:360px;z-index:200;transform:translateX(calc(100% + 40px));transition:transform .4s}
+.toast.show{transform:none}.toast.error{border-left-color:var(--error)}.toast b{display:block;font-size:14px}.toast span{font-size:13px;color:#555}
+.bank{border:2px dashed rgba(63,157,154,.3);background:var(--teal-light);border-radius:16px;padding:16px;margin-bottom:20px;min-height:70px;display:flex;flex-wrap:wrap;gap:10px}
+.bank.drag-over{background:#b8e0df;border-style:solid}
+.chip{background:#fff;color:var(--teal);border:1.5px solid var(--teal);padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px;cursor:grab;user-select:none;-webkit-user-select:none;transition:background .2s,color .2s}
+.chip:hover{background:var(--teal);color:#fff}.chip.correct{background:var(--success);color:#fff;border-color:var(--success)}.chip.incorrect{background:var(--error);color:#fff;border-color:var(--error)}
+.chip.dragging,.match-item.dragging{opacity:.4}
+.ghost{position:fixed;pointer-events:none;z-index:1000;box-shadow:0 8px 24px rgba(0,0,0,.15);margin:0}
+.chip .remove{margin-left:6px;cursor:pointer;opacity:.65;font-weight:900}.chip .remove:hover{opacity:1}
+.chip.selected,.match-item.selected{outline:3px solid var(--coral);outline-offset:2px}
+.sentence{padding:14px 18px;margin-bottom:12px;background:var(--soft);border-radius:14px;font-size:16px;line-height:1.9;overflow-wrap:break-word}
+.dz{display:inline-block;min-width:110px;min-height:32px;background:rgba(255,255,255,.8);border:2px dashed var(--purple);border-radius:10px;padding:2px 10px;margin:0 4px;vertical-align:middle;cursor:pointer}
+.dz.drag-over{background:var(--purple-light);border-style:solid}.dz .chip{font-size:13px;padding:4px 10px}
+.dz.correct{background:#e8f5e8;border-color:var(--success);border-style:solid}.dz.incorrect{background:#fbe9e7;border-color:var(--error);border-style:solid}
+.options{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.option{background:#fff;border:1.5px solid rgba(124,107,184,.15);padding:12px 18px;border-radius:12px;cursor:pointer;font-weight:500;font-size:15px;display:flex;align-items:center;gap:12px;line-height:1.4}
+.option:before{content:'';width:20px;height:20px;border:2px solid rgba(124,107,184,.3);border-radius:50%;flex-shrink:0}
+.option:hover{border-color:var(--purple);background:var(--purple-light)}.option.selected{background:var(--purple-light);border-color:var(--purple)}
+.option.selected:before{border-color:var(--purple);background:var(--purple);box-shadow:inset 0 0 0 4px #fff}
+.option.correct,.option.reveal{background:#e8f5e8;border-color:var(--success)}.option.correct:before,.option.reveal:before{border-color:var(--success);background:var(--success);box-shadow:inset 0 0 0 4px #fff}
+.option.incorrect{background:#fbe9e7;border-color:var(--error)}.option.incorrect:before{border-color:var(--error);background:var(--error);box-shadow:inset 0 0 0 4px #fff}
+.answer-key{display:inline-block;margin-left:6px;background:var(--success);color:#fff;padding:3px 10px;border-radius:8px;font-size:13px;font-weight:700;vertical-align:middle;line-height:1.5}
+.select-wrap select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath fill='%237c6bb8' d='M6 8L1 3h10z'/%3E%3C/svg%3E") no-repeat right 10px center;border:2px solid var(--purple-light);border-radius:8px;padding:5px 32px 5px 12px;font-weight:600;font-size:15px;font-family:inherit;color:var(--ink);cursor:pointer;margin:0 4px;max-width:100%}
+.select-wrap select.correct{border-color:var(--success);background-color:#e8f5e8}.select-wrap select.incorrect{border-color:var(--error);background-color:#fbe9e7}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.match-col h4{font-size:13px;color:var(--coral);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}
+.match-item{background:var(--coral-light);border:1.5px solid var(--coral);padding:12px 16px;border-radius:12px;margin-bottom:10px;cursor:grab;font-size:14.5px;font-weight:600;user-select:none;-webkit-user-select:none}
+.match-item:hover{background:var(--coral);color:#fff}.match-item.matched{display:none}
+.match-target{background:#fff;border:2px dashed rgba(124,107,184,.3);padding:12px 16px;border-radius:12px;margin-bottom:10px;min-height:48px;font-size:14.5px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;cursor:pointer}
+.term{font-weight:600;color:var(--purple)}.match-target.drag-over,.match-target.filled{background:var(--purple-light);border-style:solid}
+.matched-label{background:var(--coral);color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer}
+.match-target.correct{background:#e8f5e8;border-color:var(--success)}.match-target.incorrect{background:#fbe9e7;border-color:var(--error)}
+.match-target .answer-key{margin-left:auto;font-size:12px;padding:2px 8px}
+.hint-input{display:inline-flex;margin:0 4px;vertical-align:middle;max-width:100%}
+.first-letter{background:var(--purple);color:#fff;font-weight:700;padding:5px 10px;border-radius:8px 0 0 8px;font-size:15px;display:flex;align-items:center;white-space:nowrap}
+.hint-input input{border:2px solid rgba(124,107,184,.2);border-left:none;border-radius:0 8px 8px 0;padding:5px 10px;font-weight:600;font-size:15px;font-family:inherit;min-width:40px;width:150px;max-width:100%;outline:none;color:var(--ink)}
+.hint-input input:focus{border-color:var(--purple)}.hint-input.correct input{border-color:var(--success);background:#e8f5e8}.hint-input.incorrect input{border-color:var(--error);background:#fbe9e7}
+details.text-details{background:var(--soft);border-radius:16px;padding:8px 20px;border:1px solid rgba(124,107,184,.1)}
+details summary{cursor:pointer;font-weight:700;color:var(--purple);padding:12px 0;font-size:16px}
+details[open] summary{border-bottom:1px dashed rgba(124,107,184,.2);margin-bottom:16px}
+details p{font-size:16px;text-align:justify;margin-bottom:16px;line-height:1.7}details .sub{font-weight:800;margin:22px 0 10px;text-align:left}
+b.v{color:var(--purple);font-weight:700}
+.set-title{font-weight:800;color:var(--purple);margin:18px 0 8px}.set-row{margin:4px 0 10px}
+.actions{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#fff;border-radius:999px;padding:10px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;box-shadow:0 8px 32px rgba(124,107,184,.15);z-index:100;max-width:calc(100vw - 32px);border:1px solid rgba(124,107,184,.1)}
+.actions .btn{padding:12px 24px;font-size:15px}.btn-primary{background:var(--purple);color:#fff}.btn-primary:hover{background:var(--purple-dark)}
+.btn-secondary,.btn-tertiary{background:#fff;color:var(--purple);border:1px solid rgba(124,107,184,.2)}.btn-tertiary.active{background:var(--purple);color:#fff}
+.result-banner{display:none;padding:20px;border-radius:16px;margin-bottom:24px;text-align:center;font-weight:700;font-size:18px;color:#fff}.result-banner.show{display:block}
+.excellent{background:linear-gradient(135deg,var(--success),#4cae4c)}.good{background:linear-gradient(135deg,var(--teal),var(--purple))}.try-again{background:linear-gradient(135deg,var(--coral),var(--coral-dark))}
+.footer{text-align:center;padding:16px 24px 40px}.foot-emblem{height:160px;width:auto;margin:0 auto 12px;display:block;opacity:.9}.copy{font-size:14px;color:#9a93b5;font-weight:500}
+@media(pointer:coarse){.chip{padding:12px 18px;font-size:15px}.dz{min-width:120px;min-height:40px}.match-item{padding:14px 16px;font-size:15px}.match-target{min-height:56px}.hint-input input{font-size:16px}.select-wrap select{font-size:16px}}
+@media(max-width:760px){.header{padding:10px 12px;gap:12px;overflow-x:auto;scrollbar-width:none}.brand-text span{display:none}.logo{width:36px;height:36px}.nav{flex:0 0 auto;flex-wrap:nowrap;justify-content:flex-start}.progress-bar{width:60px}
+.actions{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.actions .btn{flex:0 0 auto;padding:10px 14px;font-size:12px;white-space:nowrap}
+.submit-wrap{flex-direction:column;align-items:stretch}.submit-btn{width:100%}.cover-card{height:auto}.cover-img{flex:0 0 200px}.cover-text h1{font-size:24px}.cover-text p{font-size:14px}.match-grid{grid-template-columns:1fr}.toast{left:16px;right:16px;max-width:none}.container{padding:16px}.card{padding:18px}}
+body.locked{padding-bottom:0}body.locked #app{display:none}#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg)}body:not(.locked) #gate{display:none}.gate-card{background:#fff;border-radius:24px;padding:40px 32px;max-width:400px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(124,107,184,.12);border:1px solid rgba(124,107,184,.1)}.gate-icon{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:var(--purple-light);display:flex;align-items:center;justify-content:center;font-size:38px}.gate-card h2{color:var(--purple);font-size:24px;font-weight:800;margin-bottom:6px}.gate-card p{color:#6b7280;font-size:15px;margin-bottom:22px}.gate-card input{width:100%;padding:12px 16px;border:2px solid var(--purple-light);border-radius:12px;font:inherit;font-size:16px;outline:none;margin-bottom:12px;text-align:center}.gate-card input:focus{border-color:var(--purple)}.gate-card button{width:100%;padding:12px;border:none;border-radius:12px;background:var(--purple);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}.gate-card button:hover{background:var(--purple-dark)}.gate-err{color:var(--error);font-size:14px;font-weight:600;margin-top:12px;min-height:20px}
+</style></head><body class="locked">
+<div id="gate"><div class="gate-card"><div class="gate-icon">🚀</div><h2>Advanced Booster</h2><p>This page is password protected.</p><input type="password" id="gatePw" placeholder="Enter password" autocomplete="off"><button type="button" id="gateBtn">Enter</button><div class="gate-err" id="gateErr"></div></div></div>
+<div id="app">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><g id="footerArt"><path d="M170 30C100 30 30 75 30 130c0 60 65 102 145 102 55 0 85-27 125-27s70 25 125 25c80 0 145-45 145-100S505 30 428 30c-58 0-88 25-128 25S230 30 170 30Z" fill="#7263b3"/><circle cx="170" cy="130" r="78" fill="none" stroke="#fff" stroke-width="4"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M170 78c12 12 18 28 18 42 0 12-4 22-10 30h-16c-6-8-10-18-10-30 0-14 6-30 18-42Z"/><circle cx="170" cy="112" r="9"/><path d="M152 132l-14 18h14M188 132l14 18h-14M148 158q11 10 22 0q11 10 22 0"/></g><path id="fArc" d="M100 152A78 78 0 0 0 240 152" fill="none"/><text fill="#fff" font-size="17" font-weight="700" letter-spacing="1" font-family="Inter,Arial,sans-serif"><textPath href="#fArc" startOffset="50%" text-anchor="middle">Advanced Booster</textPath></text><g fill="#fff" font-family="Inter,Arial,sans-serif" font-size="29"><text x="305" y="108">@daria_talanova</text><text x="305" y="148">© Daria Talanova</text><text x="305" y="188">dariatalanova.com</text></g></g></svg>
+<header class="header"><div class="brand"><svg class="logo" viewBox="0 0 100 100" aria-label="Advanced Booster logo"><circle cx="50" cy="50" r="48" fill="#7c6bb8"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 20C59 29 63 40 63 49c0 8-3 15-8 20H45c-5-5-8-12-8-20 0-9 4-20 13-29Z"/><circle cx="50" cy="45" r="6"/><path d="M37 53L27 65h10M63 53l10 12H63M42 76q4 4 8 0q4 4 8 0"/></g></svg><div class="brand-text"><b>Advanced Booster</b><span>by Daria Talanova</span></div></div>
+<nav class="nav"><a class="links-btn" href="#links">🔗 Links</a><a href="#text">Text</a><a href="#vocabulary">Vocabulary</a><a href="#revision">Revision</a><a href="#questions">Questions</a></nav>
+<div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div><div class="score-badge" id="scoreBadge">0 / 0</div></div></header>
+
+<div class="cover-wrap"><div class="cover-card"><div class="cover-img"><svg viewBox="0 0 900 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Let Them Wonder About You — cover">
+<rect width="900" height="250" fill="#cfc9ec"/>
+<ellipse cx="160" cy="40" rx="190" ry="60" fill="#e3def5" opacity=".7"/>
+<ellipse cx="780" cy="230" rx="220" ry="60" fill="#d4ebea" opacity=".8"/>
+<circle cx="742" cy="66" r="34" fill="#fff6dc"/><circle cx="758" cy="56" r="31" fill="#cfc9ec"/>
+<g fill="#fff"><circle cx="640" cy="40" r="3"/><circle cx="820" cy="120" r="2.5"/><circle cx="600" cy="110" r="2"/><circle cx="860" cy="40" r="3"/><circle cx="90" cy="150" r="2.5"/><circle cx="470" cy="34" r="2"/></g>
+<path d="M600 22l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff"/>
+<path d="M118 70l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#e8705f"/>
+<g fill="#7c6bb8"><path d="M300 52c-38 0-64 28-64 64 0 20 8 34 18 44l-6 18c-2 6 2 10 8 10h12l4 22 52-2c8 0 12-6 12-12v-14c18-4 30-18 30-38 0-8-2-14-4-20l12-14c4-4 2-10-4-10h-10c-4-28-28-48-60-48z"/><path d="M200 250q0-60 100-62q100 2 100 62z"/></g>
+<text x="290" y="150" font-family="Inter,Arial,sans-serif" font-size="96" font-weight="800" fill="#fff" text-anchor="middle">?</text>
+<g fill="#e8705f"><circle cx="420" cy="92" r="7"/><circle cx="446" cy="70" r="10"/><circle cx="480" cy="52" r="13"/></g>
+<g transform="translate(520 92) rotate(-8)"><rect width="74" height="128" rx="14" fill="#3f9d9a"/><rect x="8" y="14" width="58" height="96" rx="6" fill="#d4ebea"/><circle cx="37" cy="119" r="4" fill="#d4ebea"/></g>
+<line x1="505" y1="210" x2="610" y2="96" stroke="#e8705f" stroke-width="12" stroke-linecap="round"/>
+<rect x="680" y="150" width="64" height="40" rx="12" fill="#7c6bb8"/><rect x="60" y="196" width="56" height="36" rx="11" fill="#3f9d9a"/><circle cx="820" cy="190" r="18" fill="#e8705f"/>
+</svg></div><div class="cover-text"><span class="cover-brand">Advanced Booster</span><h1>Let Them Wonder About You</h1><p>Why mystery still matters in the age of oversharing</p></div></div></div>
+
+<div class="container">
+<section class="section" id="links" style="margin-bottom:26px"><div class="card"><h3>Lesson links</h3><div class="links"><a href="https://sydengelhart.substack.com/p/whered-all-the-mystery-go" target="_blank" rel="noopener">📰 Original article</a><a class="pur" href="https://drive.google.com/file/d/16--gqQOctRlmUn1QkjnE12r9-k7G6i5s/view?usp=sharing" target="_blank" rel="noopener">📄 Vocabulary PDF</a><a class="alt" href="https://quizlet.com/ru/1249648096/let-them-wonder-about-you-flash-cards/?i=zxpms&x=1jqt" target="_blank" rel="noopener">🃏 Quizlet</a></div></div></section>
+<div class="result-banner" id="resultBanner"></div>
+
+<section class="section" id="text"><div class="section-title"><span class="num">1</span> Text</div><div class="card"><h3>1.1 Look through the text to make sure you got everything</h3>
+<details class="text-details"><summary>📖 Let Them Wonder About You (click to expand)</summary>
+<p>The most captivating moments for me are when I encounter someone or something extraordinary in real life and find myself wondering about them. Maybe it’s my instinct to <b class="v">romanticize</b> everything, but I genuinely enjoy not having all the details. What has the age of hyper-access done to our creativity, individuality, and thoughtfulness? With the internet, we’re just a few clicks away from replicating someone’s entire persona, right down to their outfit or morning routine. In some ways, I feel like it's making us… dumber? Why exercise individuality or strengthen personal style when you can simply download someone else’s <b class="v">blueprint</b>? What <b class="v">unnerves</b> me is how comforting many people find this idea- a quick google search, a little DIY help from ChatGPT. Being “creative” now demands almost nothing from us.</p>
+<p>Remember when celebrities were <b class="v">elusive</b> and mysterious? All we had were ‘90s, grainy paparazzi shots in People magazine. Now, celebrity culture is so <b class="v">omnipresent</b> and <b class="v">meticulously curated</b> by stylists, publicists, and managers that it feels <b class="v">sterile</b>. It’s an illusion- one we’re constantly fed, <b class="v">leaving no room for</b> genuine intrigue.</p>
+<p>This is why we’re still mesmerized by the Olsens decades later. Their <b class="v">allure lies</b> not just <b class="v">in</b> their extreme privacy but also in their authenticity- they’re self-styled. It’s every fashion lover’s favorite mystery. Fan accounts tirelessly <b class="v">dissect their looks</b>, trying to <b class="v">decode their personal taste</b>, which is undeniably good. Part of their appeal is the originality; the other part is all of the unknown. We only see small pieces, leaving us wanting more.</p>
+<p>You know the thrill of dating someone new, when they’re still a complete question mark in your head? It’s exciting and fun because you haven’t figured them out yet. That curiosity fuels connection. But it’s hard to feel curious about anyone when you can do a quick scroll through their social media- an entirely <b class="v">cherry-picked</b> version of reality that we have somehow convinced ourselves is genuine. We’ve traded depth and real conversations for <b class="v">surface-level familiarity</b> and texting, and in doing so, we’ve become lazy. Mystery has been replaced with instant answers, and our imaginations have <b class="v">atrophied</b>.</p>
+<p>Original thought is on the decline. Our relationships have become a cheap version of what they once were. Reduced to <b class="v">bite-sized interactions</b>. We’ve forgotten that we are capable of so much more: thoughtfulness, meaningful relationships, imagination, and creative independence. I could go on about what the internet has ruined but instead, I’ll remind you how romantic mystery is.</p>
+<p>I daydream about the small mysterious pieces of my life. The words left unsaid. The ones that got away. <b class="v">Fleeting moments</b> with strangers at the grocery store. The parts of people that I don’t understand but want to. My favorite places and things I’ll never share with anyone. Emotions I can’t <b class="v">pinpoint</b>. There’s something deeply satisfying about not needing to label or explain everything- about simply leaving things unknown. Mystery allows us to wonder, imagine, and <b class="v">savor</b>.</p>
+<p>Do we need to live in constant mystery? No. But it’s worth pausing to remember the quiet anonymity of the pre-internet era, when we weren’t <b class="v">inundated with</b> the world’s thoughts and feelings at every turn. It was peaceful not knowing. Let them wonder about you.</p>
+<p class="sub">HOW TO BE MYSTERIOUS (AND RESPECT MYSTERY)</p>
+<p>Get off the internet. The grid for that matter. Move to a remote cabin in the woods.</p>
+<p>Or maybe just delete instagram/ take BREAKS. It’s SO good for your brain. There is a reason why there is an immediate allure to people who are <b class="v">off social media</b>. It screams “I don’t care what people think or what others are doing and I’m busy doing interesting things”. Hot!</p>
+<p>Say less. The most interesting people in the room are the quiet ones. I go home and wonder about them!!!!!!!!!</p>
+<p>Find a hobby. Stay busy with things you actually <i>enjoy</i>.</p>
+<p>Admire chic people without copying them. Pocket it away as thoughtful. Go home and be thoughtful too!!!!!!!!!!!!!!!! You’re creative!</p>
+<p>Resist the urge to <b class="v">curate how you’re perceived</b> online. Are you enjoyable to hangout with in real life?</p>
+<p>Resist the urge to think you know who someone is based on how you’ve perceived them online. It’s a slice of their reality.</p>
+<p>Let art and style <b class="v">speak for themselves</b>. They don’t need to be explained or understood-just enjoyed.</p>
+<p>Spend time alone. Spend time with good people. Spend time in nature. Travel. Eat good food. Read a book. Visit a museum. Find inspiration outside of a screen. Screens are making us WEAK.</p>
+<p>Be kind, warm, interested in others. In our self-obsessed culture, a hint of genuine sweetness is the ultimate mystery.</p>
+<p>Protect your personal style and what you love. Real personal style, separate from trends, is soooo mysterious.</p>
+<p>Don’t be overly accessible to everyone in your life or on Instagram. There’s <b class="v">a fine line between</b> oversharing and sincerity. Oversharing is the death of mystery.</p>
+</details></div></section>
+
+<section class="section" id="vocabulary"><div class="section-title"><span class="num">2</span> Vocabulary</div>
+<svg class="banner" viewBox="0 0 1600 320" role="img" aria-label="Vocabulary"><rect width="1600" height="320" fill="#f4f2fb"/><ellipse cx="300" cy="60" rx="260" ry="70" fill="#e3def5"/><ellipse cx="1250" cy="270" rx="300" ry="80" fill="#d4ebea"/><ellipse cx="800" cy="300" rx="240" ry="60" fill="#fae0dc"/><g transform="translate(120,110)"><rect y="60" width="150" height="26" rx="6" fill="#7c6bb8"/><rect x="10" y="32" width="150" height="26" rx="6" fill="#3f9d9a"/><rect x="4" y="4" width="150" height="26" rx="6" fill="#e8705f"/></g><g transform="translate(360,90)" stroke="#5f4fa1" stroke-width="6" fill="#fff" stroke-linejoin="round"><path d="M0 40q60-26 110 0v90q-50-26-110 0z"/><path d="M220 40q-60-26-110 0v90q50-26 110 0z"/></g><g transform="translate(1060,90)" fill="#3f9d9a"><circle cx="60" cy="52" r="44"/><rect x="52" y="92" width="16" height="34" rx="8"/></g><g transform="translate(1280,100)" fill="#e8705f"><path d="M0 40q0-40 50-40t50 40q0 34-50 34l-16 14 2-14q-36-6-36-34z"/></g></svg>
+<div class="card"><h3>2.1 Study the vocabulary (link to PDF file)</h3><div class="links"><a class="pur" href="https://drive.google.com/file/d/16--gqQOctRlmUn1QkjnE12r9-k7G6i5s/view?usp=sharing" target="_blank" rel="noopener">Follow the link</a></div><h3 style="margin-top:20px">2.2 Quizlet</h3><div class="links"><a class="alt" href="https://quizlet.com/ru/1249648096/let-them-wonder-about-you-flash-cards/?i=zxpms&x=1jqt" target="_blank" rel="noopener">Follow the link</a></div></div>
+
+<div class="card" data-task="dragfill" data-id="v2-3"><h3>2.3 Fill in the gaps</h3><div class="instruction">💡 Drag each word or phrase from the word bank into the correct gap (or tap the item, then tap the gap). To return an item to the word bank, click or tap × next to it.</div>
+<div class="bank"><div class="chip" data-word="savour">savour</div><div class="chip" data-word="elusive">elusive</div><div class="chip" data-word="cherry-picked">cherry-picked</div><div class="chip" data-word="unnerved">unnerved</div><div class="chip" data-word="inundated with">inundated with</div><div class="chip" data-word="romanticize">romanticize</div><div class="chip" data-word="atrophied">atrophied</div><div class="chip" data-word="blueprint">blueprint</div><div class="chip" data-word="pinpoint">pinpoint</div><div class="chip" data-word="sterile">sterile</div><div class="chip" data-word="fleeting">fleeting</div><div class="chip" data-word="omnipresent">omnipresent</div></div>
+<div class="sentence">1. It’s easy to <span class="dz" data-answer="romanticize"></span> life in Paris when you’ve only seen it in films.</div>
+<div class="sentence">2. There is no universal <span class="dz" data-answer="blueprint"></span> for a happy marriage; every couple has to find their own way.</div>
+<div class="sentence">3. The silence on the other end of the phone <span class="dz" data-answer="unnerved"></span> me more than any angry words could have.</div>
+<div class="sentence">4. Success can be <span class="dz" data-answer="elusive"></span>: just when you think you’ve reached it, it slips away again.</div>
+<div class="sentence">5. Advertising has become so <span class="dz" data-answer="omnipresent"></span> that you can’t even take a lift without seeing a screen.</div>
+<div class="sentence">6. The new hotel lobby was spotless but completely <span class="dz" data-answer="sterile"></span>: no plants, no art, no personality.</div>
+<div class="sentence">7. The report was based on <span class="dz" data-answer="cherry-picked"></span> data that made the results look much better than they really were.</div>
+<div class="sentence">8. Without regular practice, my Spanish has <span class="dz" data-answer="atrophied"></span>, and now I struggle to order a coffee.</div>
+<div class="sentence">9. For a <span class="dz" data-answer="fleeting"></span> moment, I thought I recognised her in the crowd.</div>
+<div class="sentence">10. I’ve felt uneasy all day, but I can’t <span class="dz" data-answer="pinpoint"></span> what exactly is bothering me.</div>
+<div class="sentence">11. Don’t rush your dessert; take your time and <span class="dz" data-answer="savour"></span> every bite.</div>
+<div class="sentence">12. After the job ad went online, the manager was <span class="dz" data-answer="inundated with"></span> applications.</div>
+<div class="card-actions"><button class="btn btn-check btn-small" data-card="v2-3">✓ Check</button><button class="btn btn-showanswers btn-small" data-card="v2-3">👁 Show answers</button><button class="btn btn-resetcard btn-small" data-card="v2-3">↻ Reset</button><span class="card-score"></span></div></div>
+
+<div class="card" data-task="match" data-id="v2-4"><h3>2.4 Match the words and phrases to their meanings</h3><div class="instruction">💡 Drag each meaning to the matching word or phrase (or tap the meaning, then tap the word or phrase). To return a meaning, click or tap it.</div>
+<div class="match-grid"><div class="match-col"><h4>Word / phrase</h4>
+<div class="match-target" data-answer="difficult to find, catch or understand"><span class="term">elusive</span><span class="matched-label" style="display:none"></span></div><div class="match-target" data-answer="present everywhere at the same time"><span class="term">omnipresent</span><span class="matched-label" style="display:none"></span></div><div class="match-target" data-answer="lacking warmth, personality or originality"><span class="term">sterile</span><span class="matched-label" style="display:none"></span></div><div class="match-target" data-answer="a detailed plan or model to follow"><span class="term">a blueprint</span><span class="matched-label" style="display:none"></span></div><div class="match-target" data-answer="to make someone feel nervous or uneasy"><span class="term">to unnerve someone</span><span class="matched-label" style="display:none"></span></div><div class="match-target" data-answer="to present something as better or more exciting than it really is"><span class="term">to romanticize</span><span class="matched-label" style="display:none"></span></div><div class="match-target" data-answer="carefully selected to show only the best parts"><span class="term">cherry-picked</span><span class="matched-label" style="display:none"></span></div><div class="match-target" data-answer="to gradually weaken from lack of use"><span class="term">to atrophy</span><span class="matched-label" style="display:none"></span></div><div class="match-target" data-answer="to identify something exactly"><span class="term">to pinpoint</span><span class="matched-label" style="display:none"></span></div><div class="match-target" data-answer="knowing someone only on a superficial level"><span class="term">surface-level familiarity</span><span class="matched-label" style="display:none"></span></div><div class="match-target" data-answer="short, quick exchanges with little depth"><span class="term">bite-sized interactions</span><span class="matched-label" style="display:none"></span></div><div class="match-target" data-answer="to receive an overwhelming amount of something"><span class="term">to be inundated with something</span><span class="matched-label" style="display:none"></span></div>
+</div><div class="match-col"><h4>Meaning</h4><div class="mbank">
+<div class="match-item" data-word="to gradually weaken from lack of use">to gradually weaken from lack of use</div><div class="match-item" data-word="a detailed plan or model to follow">a detailed plan or model to follow</div><div class="match-item" data-word="carefully selected to show only the best parts">carefully selected to show only the best parts</div><div class="match-item" data-word="to receive an overwhelming amount of something">to receive an overwhelming amount of something</div><div class="match-item" data-word="difficult to find, catch or understand">difficult to find, catch or understand</div><div class="match-item" data-word="to make someone feel nervous or uneasy">to make someone feel nervous or uneasy</div><div class="match-item" data-word="short, quick exchanges with little depth">short, quick exchanges with little depth</div><div class="match-item" data-word="lacking warmth, personality or originality">lacking warmth, personality or originality</div><div class="match-item" data-word="present everywhere at the same time">present everywhere at the same time</div><div class="match-item" data-word="knowing someone only on a superficial level">knowing someone only on a superficial level</div><div class="match-item" data-word="to identify something exactly">to identify something exactly</div><div class="match-item" data-word="to present something as better or more exciting than it really is">to present something as better or more exciting than it really is</div>
+</div></div></div>
+<div class="card-actions"><button class="btn btn-check btn-small" data-card="v2-4">✓ Check</button><button class="btn btn-showanswers btn-small" data-card="v2-4">👁 Show answers</button><button class="btn btn-resetcard btn-small" data-card="v2-4">↻ Reset</button><span class="card-score"></span></div></div>
+
+<div class="card" data-task="radio" data-id="v2-5"><h3>2.5 Choose the correct option</h3><div class="instruction">💡 Click or tap the correct option in each sentence, then press Check.</div>
+<div class="sentence" data-answer="lies">1. Their charm ______ in the fact that they never try too hard.<div class="options"><div class="option" data-value="leaves">leaves</div><div class="option" data-value="lies">lies</div><div class="option" data-value="speaks">speaks</div></div></div>
+<div class="sentence" data-answer="room">2. The strict schedule left no ______ for spontaneity.<div class="options"><div class="option" data-value="line">line</div><div class="option" data-value="blueprint">blueprint</div><div class="option" data-value="room">room</div></div></div>
+<div class="sentence" data-answer="line">3. There’s a fine ______ between confidence and arrogance.<div class="options"><div class="option" data-value="line">line</div><div class="option" data-value="room">room</div><div class="option" data-value="allure">allure</div></div></div>
+<div class="sentence" data-answer="itself">4. Her work is so good that it speaks for ______.<div class="options"><div class="option" data-value="herself">herself</div><div class="option" data-value="itself">itself</div><div class="option" data-value="themselves">themselves</div></div></div>
+<div class="sentence" data-answer="off">5. Since I’ve been ______ social media, I’ve been reading much more.<div class="options"><div class="option" data-value="out of">out of</div><div class="option" data-value="away">away</div><div class="option" data-value="off">off</div></div></div>
+<div class="sentence" data-answer="dissect">6. Fashion bloggers love to ______ celebrities’ looks, analysing every accessory.<div class="options"><div class="option" data-value="dissect">dissect</div><div class="option" data-value="pinpoint">pinpoint</div><div class="option" data-value="savour">savour</div></div></div>
+<div class="sentence" data-answer="decode">7. It took me years to ______ my grandmother’s taste in music: she liked everything from jazz to punk.<div class="options"><div class="option" data-value="unnerve">unnerve</div><div class="option" data-value="decode">decode</div><div class="option" data-value="atrophy">atrophy</div></div></div>
+<div class="sentence" data-answer="curate">8. Many influencers ______ how they are perceived, showing only their best side.<div class="options"><div class="option" data-value="inundate">inundate</div><div class="option" data-value="romanticize">romanticize</div><div class="option" data-value="curate">curate</div></div></div>
+<div class="sentence" data-answer="meticulously">9. The exhibition was ______ curated, with every object placed perfectly.<div class="options"><div class="option" data-value="fleetingly">fleetingly</div><div class="option" data-value="meticulously">meticulously</div><div class="option" data-value="elusively">elusively</div></div></div>
+<div class="card-actions"><button class="btn btn-check btn-small" data-card="v2-5">✓ Check</button><button class="btn btn-showanswers btn-small" data-card="v2-5">👁 Show answers</button><button class="btn btn-resetcard btn-small" data-card="v2-5">↻ Reset</button><span class="card-score"></span></div></div>
+
+<div class="card" data-task="typehint" data-id="v2-6"><h3>2.6 Paraphrase the expression in bold using the vocabulary</h3><div class="instruction">💡 Type the complete word or phrase in each gap. The purple letters are hints only. They haven’t been entered for you, so make sure you include them when typing your answer.</div>
+<div class="sentence">1. Her feed shows a <b>carefully selected</b> <span class="hint-input"><span class="first-letter">c… p…</span><input type="text" data-answer="cherry-picked|cherry picked" style="width:150px" autocomplete="off" autocapitalize="off" spellcheck="false"></span> version of her life.</div>
+<div class="sentence">2. Film stars of the past were <b>hard to reach and mysterious</b> <span class="hint-input"><span class="first-letter">e…</span><input type="text" data-answer="elusive" style="width:120px" autocomplete="off" autocapitalize="off" spellcheck="false"></span>.</div>
+<div class="sentence">3. Our ability to concentrate has <b>weakened</b> <span class="hint-input"><span class="first-letter">a…</span><input type="text" data-answer="atrophied" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false"></span> because we never use it.</div>
+<div class="sentence">4. I can’t <b>say exactly</b> <span class="hint-input"><span class="first-letter">p…</span><input type="text" data-answer="pinpoint" style="width:120px" autocomplete="off" autocapitalize="off" spellcheck="false"></span> why the film moved me so much.</div>
+<div class="sentence">5. Every morning I’m <b>flooded</b> <span class="hint-input"><span class="first-letter">i…</span><input type="text" data-answer="inundated" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false"></span> with emails and notifications.</div>
+<div class="sentence">6. Online, many people <b>carefully control</b> <span class="hint-input"><span class="first-letter">c…</span><input type="text" data-answer="curate" style="width:110px" autocomplete="off" autocapitalize="off" spellcheck="false"></span> how they are perceived.</div>
+<div class="sentence">7. Good design doesn’t need an explanation: it <b>is clear on its own</b> <span class="hint-input"><span class="first-letter">s… f… i…</span><input type="text" data-answer="speaks for itself" style="width:170px" autocomplete="off" autocapitalize="off" spellcheck="false"></span>.</div>
+<div class="sentence">8. We often <b>idealize</b> <span class="hint-input"><span class="first-letter">r…</span><input type="text" data-answer="romanticize|romanticise" style="width:140px" autocomplete="off" autocapitalize="off" spellcheck="false"></span> our childhood.</div>
+<div class="sentence">9. Our conversations have turned into <b>short, shallow exchanges</b> <span class="hint-input"><span class="first-letter">b…-s… i…</span><input type="text" data-answer="bite-sized interactions|bite sized interactions" style="width:200px" autocomplete="off" autocapitalize="off" spellcheck="false"></span>.</div>
+<div class="sentence">10. His calm silence <b>made me nervous</b> <span class="hint-input"><span class="first-letter">u…</span><input type="text" data-answer="unnerved" style="width:120px" autocomplete="off" autocapitalize="off" spellcheck="false"></span>.</div>
+<div class="sentence">11. Try to <b>enjoy slowly and fully</b> <span class="hint-input"><span class="first-letter">s…</span><input type="text" data-answer="savour|savor" style="width:110px" autocomplete="off" autocapitalize="off" spellcheck="false"></span> the last days of summer.</div>
+<div class="sentence">12. Smartphones have become <b>present everywhere</b> <span class="hint-input"><span class="first-letter">o…</span><input type="text" data-answer="omnipresent" style="width:140px" autocomplete="off" autocapitalize="off" spellcheck="false"></span> in modern life.</div>
+<div class="card-actions"><button class="btn btn-check btn-small" data-card="v2-6">✓ Check</button><button class="btn btn-showanswers btn-small" data-card="v2-6">👁 Show answers</button><button class="btn btn-resetcard btn-small" data-card="v2-6">↻ Reset</button><span class="card-score"></span></div></div>
+
+<div class="card" data-task="dragfill" data-id="v2-7"><h3>2.7 TRIO — Complete each set with one word</h3><div class="instruction">💡 One word fits all three sentences in each set. Drag it from the word bank into the box above the set (or tap the item, then tap the box). To return an item to the word bank, click or tap × next to it.</div>
+<div class="bank"><div class="chip" data-word="pinpoint">pinpoint</div><div class="chip" data-word="decode">decode</div><div class="chip" data-word="sterile">sterile</div><div class="chip" data-word="savour">savour</div><div class="chip" data-word="blueprint">blueprint</div><div class="chip" data-word="atrophy">atrophy</div><div class="chip" data-word="dissect">dissect</div><div class="chip" data-word="curate">curate</div></div>
+<div class="set-title">Set 1</div><div class="set-row"><span class="dz" data-answer="sterile"></span></div>
+<div class="sentence">1. Surgeons work only with ______ instruments.</div>
+<div class="sentence">2. The office felt ______ and soulless, with nothing on the walls.</div>
+<div class="sentence">3. The debate was ______: nobody offered a single new idea.</div>
+<div class="set-title">Set 2</div><div class="set-row"><span class="dz" data-answer="dissect"></span></div>
+<div class="sentence">1. In biology class, we had to ______ a frog.</div>
+<div class="sentence">2. Critics will ______ every line of the president’s speech.</div>
+<div class="sentence">3. Let’s not ______ yesterday’s argument all over again.</div>
+<div class="set-title">Set 3</div><div class="set-row"><span class="dz" data-answer="decode"></span></div>
+<div class="sentence">1. During the war, special machines were used to ______ secret messages.</div>
+<div class="sentence">2. It’s hard to ______ what teenagers really mean in their texts.</div>
+<div class="sentence">3. Scientists are trying to ______ the language of whales.</div>
+<div class="set-title">Set 4</div><div class="set-row"><span class="dz" data-answer="blueprint"></span></div>
+<div class="sentence">1. The architect showed us the ______ for the new library.</div>
+<div class="sentence">2. Her memoir is a ______ for anyone who wants to start a business.</div>
+<div class="sentence">3. DNA contains the genetic ______ of every living thing.</div>
+<div class="set-title">Set 5</div><div class="set-row"><span class="dz" data-answer="curate"></span></div>
+<div class="sentence">1. She was invited to ______ an exhibition of young photographers.</div>
+<div class="sentence">2. Many people carefully ______ their online image.</div>
+<div class="sentence">3. The festival asked a famous DJ to ______ the music programme.</div>
+<div class="set-title">Set 6</div><div class="set-row"><span class="dz" data-answer="atrophy"></span></div>
+<div class="sentence">1. Muscles start to ______ if you stay in bed for weeks.</div>
+<div class="sentence">2. Without practice, language skills ______ surprisingly quickly.</div>
+<div class="sentence">3. Democracy can ______ when people stop taking part in it.</div>
+<div class="set-title">Set 7</div><div class="set-row"><span class="dz" data-answer="pinpoint"></span></div>
+<div class="sentence">1. Doctors couldn’t ______ the cause of the pain.</div>
+<div class="sentence">2. This app can ______ your location to within a few metres.</div>
+<div class="sentence">3. It’s hard to ______ the moment our friendship started to change.</div>
+<div class="set-title">Set 8</div><div class="set-row"><span class="dz" data-answer="savour"></span></div>
+<div class="sentence">1. I wanted to ______ every sip of that wine.</div>
+<div class="sentence">2. He paused for a moment to ______ his victory.</div>
+<div class="sentence">3. ______ the moment: it won’t last forever.</div>
+<div class="card-actions"><button class="btn btn-check btn-small" data-card="v2-7">✓ Check</button><button class="btn btn-showanswers btn-small" data-card="v2-7">👁 Show answers</button><button class="btn btn-resetcard btn-small" data-card="v2-7">↻ Reset</button><span class="card-score"></span></div></div>
+
+<div class="card" data-task="dragfill" data-id="v2-8"><h3>2.8 Phrasal verbs — Fill in the gaps</h3><div class="instruction">💡 Drag each phrasal verb from the word bank into the correct gap (or tap the item, then tap the gap). To return an item to the word bank, click or tap × next to it.</div>
+<div class="bank"><div class="chip" data-word="open up">open up</div><div class="chip" data-word="catch up with">catch up with</div><div class="chip" data-word="go on">go on</div><div class="chip" data-word="show off">show off</div><div class="chip" data-word="figure out">figure out</div><div class="chip" data-word="keep to">keep to</div><div class="chip" data-word="hang out">hang out</div><div class="chip" data-word="looked up to">looked up to</div><div class="chip" data-word="get off">get off</div><div class="chip" data-word="scroll through">scroll through</div></div>
+<div class="sentence">1. I’ve known him for years, but I still can’t <span class="dz" data-answer="figure out"></span> what he really thinks.</div>
+<div class="sentence">2. You should <span class="dz" data-answer="get off"></span> your phone for a while and go for a walk.</div>
+<div class="sentence">3. Once she starts talking about fashion, she can <span class="dz" data-answer="go on"></span> about it for hours.</div>
+<div class="sentence">4. We used to <span class="dz" data-answer="hang out"></span> at the café near our school every Friday.</div>
+<div class="sentence">5. I often <span class="dz" data-answer="scroll through"></span> my feed late at night, which is a terrible habit.</div>
+<div class="sentence">6. It took him months to <span class="dz" data-answer="open up"></span> and talk about his feelings.</div>
+<div class="sentence">7. Some people post photos of expensive holidays just to <span class="dz" data-answer="show off"></span>.</div>
+<div class="sentence">8. She’s quite private and prefers to <span class="dz" data-answer="keep to"></span> herself.</div>
+<div class="sentence">9. As a teenager, I really <span class="dz" data-answer="looked up to"></span> my older cousin and copied everything she wore.</div>
+<div class="sentence">10. Let’s meet for coffee: I’d love to <span class="dz" data-answer="catch up with"></span> you properly, not just through Instagram.</div>
+<div class="card-actions"><button class="btn btn-check btn-small" data-card="v2-8">✓ Check</button><button class="btn btn-showanswers btn-small" data-card="v2-8">👁 Show answers</button><button class="btn btn-resetcard btn-small" data-card="v2-8">↻ Reset</button><span class="card-score"></span></div></div>
+
+<div class="card"><h3>2.9 Write your own sentences using vocabulary you liked <i>(Optional)</i></h3><textarea class="idea-box" placeholder="Write your sentences here..."></textarea><div class="submit-steps"><div class="submit-step"><span class="step-num">1</span><span class="step-text"><b>Write</b> your answer in the box above</span></div><div class="submit-step"><span class="step-num">2</span><span class="step-text">Click <b>Submit for feedback</b> — your answer will be copied automatically</span></div><div class="submit-step"><span class="step-num">3</span><span class="step-text">In the form that opens, <b>paste</b> (Ctrl+V / ⌘+V) into the “Your answer” field</span></div></div><div class="submit-wrap"><button type="button" class="submit-btn" data-form-url="https://forms.gle/oyQgzmBLxSeKP96SA">📤 Submit for feedback</button><div class="stream-info">📅 <b>Submissions accepted during this round:</b><br><span class="dates">November 30 – December 27, 2026</span></div></div></div>
+</section>
+
+<section class="section" id="revision"><div class="section-title"><span class="num">3</span> Revision</div>
+<div class="card" data-task="typehint" data-id="r3-1"><h3>3.1 Fill in each blank with one word</h3><div class="instruction">💡 Type the complete word in each gap. The purple letters are hints only. They haven’t been entered for you, so make sure you include them when typing your answer.</div>
+<div class="sentence">1. to curate something <span class="hint-input"><span class="first-letter">m</span><input type="text" data-answer="meticulously" style="width:150px" autocomplete="off" autocapitalize="off" spellcheck="false"></span></div>
+<div class="sentence">2. to leave no <span class="hint-input"><span class="first-letter">r</span><input type="text" data-answer="room" style="width:100px" autocomplete="off" autocapitalize="off" spellcheck="false"></span> for something</div>
+<div class="sentence">3. the allure <span class="hint-input"><span class="first-letter">l</span><input type="text" data-answer="lies" style="width:90px" autocomplete="off" autocapitalize="off" spellcheck="false"></span> in</div>
+<div class="sentence">4. to <span class="hint-input"><span class="first-letter">d</span><input type="text" data-answer="dissect" style="width:110px" autocomplete="off" autocapitalize="off" spellcheck="false"></span> someone’s looks</div>
+<div class="sentence">5. to <span class="hint-input"><span class="first-letter">d</span><input type="text" data-answer="decode" style="width:110px" autocomplete="off" autocapitalize="off" spellcheck="false"></span> someone’s personal taste</div>
+<div class="sentence">6. surface-level <span class="hint-input"><span class="first-letter">f</span><input type="text" data-answer="familiarity" style="width:140px" autocomplete="off" autocapitalize="off" spellcheck="false"></span></div>
+<div class="sentence">7. <span class="hint-input"><span class="first-letter">b</span><input type="text" data-answer="bite" style="width:90px" autocomplete="off" autocapitalize="off" spellcheck="false"></span>-sized interactions</div>
+<div class="sentence">8. <span class="hint-input"><span class="first-letter">f</span><input type="text" data-answer="fleeting" style="width:120px" autocomplete="off" autocapitalize="off" spellcheck="false"></span> moments</div>
+<div class="sentence">9. to be <span class="hint-input"><span class="first-letter">i</span><input type="text" data-answer="inundated" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false"></span> with something</div>
+<div class="sentence">10. to be <span class="hint-input"><span class="first-letter">o</span><input type="text" data-answer="off" style="width:80px" autocomplete="off" autocapitalize="off" spellcheck="false"></span> social media</div>
+<div class="sentence">11. to curate how someone is <span class="hint-input"><span class="first-letter">p</span><input type="text" data-answer="perceived" style="width:130px" autocomplete="off" autocapitalize="off" spellcheck="false"></span></div>
+<div class="sentence">12. to <span class="hint-input"><span class="first-letter">s</span><input type="text" data-answer="speak" style="width:100px" autocomplete="off" autocapitalize="off" spellcheck="false"></span> for oneself</div>
+<div class="sentence">13. there’s a fine <span class="hint-input"><span class="first-letter">l</span><input type="text" data-answer="line" style="width:90px" autocomplete="off" autocapitalize="off" spellcheck="false"></span> between something and something</div>
+<div class="sentence">14. to <span class="hint-input"><span class="first-letter">u</span><input type="text" data-answer="unnerve" style="width:120px" autocomplete="off" autocapitalize="off" spellcheck="false"></span> someone</div>
+<div class="sentence">15. <span class="hint-input"><span class="first-letter">c</span><input type="text" data-answer="cherry" style="width:110px" autocomplete="off" autocapitalize="off" spellcheck="false"></span>-picked</div>
+<div class="card-actions"><button class="btn btn-check btn-small" data-card="r3-1">✓ Check</button><button class="btn btn-showanswers btn-small" data-card="r3-1">👁 Show answers</button><button class="btn btn-resetcard btn-small" data-card="r3-1">↻ Reset</button><span class="card-score"></span></div></div>
+
+<div class="card" data-task="select" data-id="r3-2"><h3>3.2 Choose from the three options</h3><div class="instruction">💡 Select the correct option from the dropdown menu.</div>
+<div class="sentence">1. The <span class="select-wrap"><select data-answer="allure"><option value="">Choose...</option><option value="blueprint">blueprint</option><option value="allure">allure</option><option value="room">room</option></select></span> of film photography lies in its imperfections.</div>
+<div class="sentence">2. Our friendship was based on nothing more than <span class="select-wrap"><select data-answer="surface-level"><option value="">Choose...</option><option value="surface-level">surface-level</option><option value="bite-sized">bite-sized</option><option value="fleeting">fleeting</option></select></span> familiarity.</div>
+<div class="sentence">3. Quick <span class="select-wrap"><select data-answer="bite-sized"><option value="">Choose...</option><option value="sterile">sterile</option><option value="elusive">elusive</option><option value="bite-sized">bite-sized</option></select></span> interactions online can’t replace a real conversation.</div>
+<div class="sentence">4. I still remember those <span class="select-wrap"><select data-answer="fleeting"><option value="">Choose...</option><option value="omnipresent">omnipresent</option><option value="fleeting">fleeting</option><option value="meticulous">meticulous</option></select></span> moments with strangers on the train.</div>
+<div class="sentence">5. Her flat is so perfectly arranged that it feels <span class="select-wrap"><select data-answer="sterile"><option value="">Choose...</option><option value="cherry-picked">cherry-picked</option><option value="elusive">elusive</option><option value="sterile">sterile</option></select></span>.</div>
+<div class="sentence">6. The constant notifications started to <span class="select-wrap"><select data-answer="unnerve"><option value="">Choose...</option><option value="unnerve">unnerve</option><option value="savour">savour</option><option value="pinpoint">pinpoint</option></select></span> me.</div>
+<div class="sentence">7. Fans love to <span class="select-wrap"><select data-answer="dissect"><option value="">Choose...</option><option value="atrophy">atrophy</option><option value="dissect">dissect</option><option value="savour">savour</option></select></span> every outfit she wears on the red carpet.</div>
+<div class="sentence">8. A real <span class="select-wrap"><select data-answer="blueprint"><option value="">Choose...</option><option value="blueprint">blueprint</option><option value="allure">allure</option><option value="line">line</option></select></span> for success doesn’t exist: everyone’s path is different.</div>
+<div class="sentence">9. After the post went viral, she was <span class="select-wrap"><select data-answer="inundated"><option value="">Choose...</option><option value="curated">curated</option><option value="inundated">inundated</option><option value="unnerved">unnerved</option></select></span> with messages from strangers.</div>
+<div class="sentence">10. Truly good music doesn’t need explaining: it speaks for <span class="select-wrap"><select data-answer="itself"><option value="">Choose...</option><option value="themselves">themselves</option><option value="oneself">oneself</option><option value="itself">itself</option></select></span>.</div>
+<div class="card-actions"><button class="btn btn-check btn-small" data-card="r3-2">✓ Check</button><button class="btn btn-showanswers btn-small" data-card="r3-2">👁 Show answers</button><button class="btn btn-resetcard btn-small" data-card="r3-2">↻ Reset</button><span class="card-score"></span></div></div>
+
+<div class="card"><h3>3.3 Complete the sentences with your own ideas. You can also do the task with your Study Buddy. <i>(Optional)</i></h3>
+<p class="sentence">1. A person who is completely <b>off social media</b> seems to me...</p>
+<p class="sentence">2. Something I tend to <b>romanticize</b> is...</p>
+<p class="sentence">3. These days I feel <b>inundated with</b>...</p>
+<p class="sentence">4. A <b>fleeting moment</b> I still remember is...</p>
+<p class="sentence">5. One thing I can’t quite <b>pinpoint</b> about myself is...</p>
+<p class="sentence">6. I think <b>the allure</b> of mystery <b>lies in</b>...</p>
+<p class="sentence">7. There’s <b>a fine line between</b> sharing and oversharing when...</p>
+<p class="sentence">8. Something that <b>unnerves</b> me about the internet is...</p>
+<p class="sentence">9. One skill that has <b>atrophied</b> since I started using my phone more is...</p>
+<p class="sentence">10. A small pleasure I always try to <b>savour</b> is...</p>
+<textarea class="idea-box" placeholder="Write your ideas here..."></textarea><div class="submit-steps"><div class="submit-step"><span class="step-num">1</span><span class="step-text"><b>Write</b> your answer in the box above</span></div><div class="submit-step"><span class="step-num">2</span><span class="step-text">Click <b>Submit for feedback</b> — your answer will be copied automatically</span></div><div class="submit-step"><span class="step-num">3</span><span class="step-text">In the form that opens, <b>paste</b> (Ctrl+V / ⌘+V) into the “Your answer” field</span></div></div><div class="submit-wrap"><button type="button" class="submit-btn" data-form-url="https://forms.gle/oyQgzmBLxSeKP96SA">📤 Submit for feedback</button><div class="stream-info">📅 <b>Submissions accepted during this round:</b><br><span class="dates">November 30 – December 27, 2026</span></div></div></div>
+</section>
+
+<section class="section" id="questions"><div class="section-title"><span class="num">4</span> Questions</div>
+<svg class="banner" viewBox="0 0 1600 320" role="img" aria-label="Speaking"><rect width="1600" height="320" fill="#eef7f6"/><ellipse cx="350" cy="70" rx="280" ry="70" fill="#d4ebea"/><ellipse cx="1200" cy="260" rx="300" ry="80" fill="#e3def5"/><g transform="translate(140,90)"><path d="M0 60q0-60 80-60t80 60-80 60l-30 26 4-26q-54-10-54-60z" fill="#7c6bb8"/><circle cx="50" cy="60" r="8" fill="#fff"/><circle cx="80" cy="60" r="8" fill="#fff"/><circle cx="110" cy="60" r="8" fill="#fff"/></g><g transform="translate(380,120)"><path d="M0 50q0-50 66-50t66 50-66 50l-24 22 3-22q-45-8-45-50z" fill="#3f9d9a"/></g><g transform="translate(840,110)"><circle cx="50" cy="40" r="34" fill="#b9a6e0"/><path d="M10 120q40-40 80 0v20H10z" fill="#b9a6e0"/></g><g transform="translate(980,110)"><circle cx="50" cy="40" r="34" fill="#8fd0c8"/><path d="M10 120q40-40 80 0v20H10z" fill="#8fd0c8"/></g></svg>
+<div class="card warm"><h3>Thursday</h3><p class="sentence">According to the article, how has the internet changed the way we perceive other people?</p><h3>Friday</h3><p class="sentence">How comfortable are you with sharing your personal life on social media?<br><b>or</b><br>What makes a person genuinely interesting to you?</p></div>
+<div class="card"><h3>Study Buddy</h3>
+<p class="sentence">1. Do you think social media has become so <b class="v">omnipresent</b> that it’s impossible to escape it?</p>
+<p class="sentence">2. How much of your personality do you think people can understand from your social media profiles?</p>
+<p class="sentence">3. What aspects of your life do you prefer to keep private?</p>
+<p class="sentence">4. Have you ever copied someone’s fashion style, habits or lifestyle because you admired them?</p>
+<p class="sentence">5. Can you build a genuine friendship through social media, or does it usually create <b class="v">surface-level familiarity</b>?</p>
+<p class="sentence">6. Do you believe there is a universal <b class="v">blueprint</b> for success, happiness or a fulfilling life?</p></div>
+</section>
+</div>
+
+<footer class="footer"><svg class="foot-emblem" viewBox="0 0 600 260" role="img" aria-label="Advanced Booster — Daria Talanova"><use href="#footerArt"/></svg><div class="copy">© Daria Talanova · Advanced Booster · dariatalanova.com</div></footer>
+<div class="actions"><button class="btn btn-primary" id="checkBtn">✓ Check all answers</button><button class="btn btn-tertiary" id="showAllBtn">👁 <span class="lbl">Show all answers</span></button><button class="btn btn-secondary" id="resetBtn">↻ Reset all</button></div>
+<div class="toast" id="toast" role="alert"><b id="toastTitle"></b><span id="toastMsg"></span></div>
+</div>
+<script>
+(function(){var p=document.getElementById('gatePw'),b=document.getElementById('gateBtn'),er=document.getElementById('gateErr');function go(){if(p.value.trim()===atob('QjAwc3QyNg==')){document.body.classList.remove('locked');var g=document.getElementById('gate');g.parentNode.removeChild(g);window.scrollTo(0,0)}else{er.textContent='Incorrect password. Please try again.';p.value='';p.focus()}}b.addEventListener('click',go);p.addEventListener('keydown',function(e){if(e.key==='Enter')go()});p.focus()})();
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const norm=s=>(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/\s*-\s*/g,'-').replace(/\s+/g,' ').trim().replace(/[.!?,;:]+$/,'').trim();
+const isCoarse=window.matchMedia&&matchMedia('(pointer: coarse)').matches;
+const STORE='ab_let_them_wonder_v1';
+let sel=null,suppress=false,drag=null;
+const results={};
+function choose(el){if(sel)sel.classList.remove('selected');if(!el||el===sel){sel=null;return}sel=el;el.classList.add('selected')}
+const cardOf=el=>el.closest('.card');
+function back(chip){chip.textContent=chip.dataset.word;chip.classList.remove('correct','incorrect','selected');$('.bank',cardOf(chip)).appendChild(chip);if(sel===chip)sel=null}
+function put(dz,chip){const o=$('.chip',dz);if(o&&o!==chip)back(o);chip.classList.remove('selected','correct','incorrect');chip.textContent=chip.dataset.word;const x=document.createElement('span');x.className='remove';x.textContent='×';chip.appendChild(document.createTextNode(' '));chip.appendChild(x);dz.insertBefore(chip,dz.firstChild);dz.classList.remove('correct','incorrect');if(sel===chip)sel=null}
+const itemOf=(card,w)=>$$('.match-item',card).find(i=>i.dataset.word===w);
+function unmatch(mt){const l=$('.matched-label',mt);if(!l.dataset.word)return;const it=itemOf(cardOf(mt),l.dataset.word);if(it)it.classList.remove('matched');l.textContent='';l.style.display='none';delete l.dataset.word;mt.classList.remove('filled','correct','incorrect')}
+function assign(mt,it){unmatch(mt);const l=$('.matched-label',mt);l.dataset.word=it.dataset.word;l.textContent=it.dataset.word+' ×';l.style.display='inline-block';mt.classList.add('filled');it.classList.add('matched');it.classList.remove('selected');if(sel===it)sel=null}
+function dropAt(x,y,el){const t=document.elementFromPoint(x,y);if(!t)return null;const d=el.classList.contains('chip')?t.closest('.dz,.bank'):t.closest('.match-target');return d&&cardOf(d)===cardOf(el)?d:null}
+document.addEventListener('pointerdown',e=>{if(isCoarse||e.pointerType==='touch'||e.button!==0)return;if(e.target.classList.contains('remove'))return;const el=e.target.closest('.chip,.match-item');if(!el||el.classList.contains('matched'))return;drag={el,x:e.clientX,y:e.clientY,moving:false,ghost:null,over:null}});
+document.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.moving){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;drag.moving=true;const r=drag.el.getBoundingClientRect();drag.dx=drag.x-r.left;drag.dy=drag.y-r.top;const g=drag.el.cloneNode(true);g.classList.add('ghost');g.classList.remove('selected');g.style.width=r.width+'px';document.body.appendChild(g);drag.ghost=g;drag.el.classList.add('dragging');document.body.classList.add('dragging-on');choose(null)}
+e.preventDefault();drag.ghost.style.left=(e.clientX-drag.dx)+'px';drag.ghost.style.top=(e.clientY-drag.dy)+'px';const t=dropAt(e.clientX,e.clientY,drag.el);if(drag.over&&drag.over!==t)drag.over.classList.remove('drag-over');drag.over=t;if(t)t.classList.add('drag-over')});
+document.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;if(!d.moving)return;suppress=true;setTimeout(()=>suppress=false,0);d.ghost.remove();d.el.classList.remove('dragging');document.body.classList.remove('dragging-on');if(d.over)d.over.classList.remove('drag-over');const t=dropAt(e.clientX,e.clientY,d.el);if(!t)return;if(d.el.classList.contains('chip')){if(t.classList.contains('dz'))put(t,d.el);else back(d.el)}else assign(t,d.el);save()});
+document.addEventListener('click',e=>{if(suppress){suppress=false;return}const T=e.target;
+if(T.classList.contains('remove')){back(T.closest('.chip'));save();return}
+if(T.classList.contains('matched-label')){unmatch(T.closest('.match-target'));save();return}
+const opt=T.closest('.option');if(opt){const s=opt.closest('.sentence');$$('.option',s).forEach(o=>o.classList.remove('selected','correct','incorrect','reveal'));opt.classList.add('selected');save();return}
+const chip=T.closest('.chip');
+if(chip){const dz=chip.parentElement.classList.contains('dz')?chip.parentElement:null;if(dz){if(sel&&sel.classList.contains('chip')&&sel!==chip&&cardOf(sel)===cardOf(dz)){put(dz,sel)}else back(chip);save()}else choose(chip);return}
+const mi=T.closest('.match-item');if(mi){choose(mi);return}
+if(sel){const dz=T.closest('.dz');if(dz&&sel.classList.contains('chip')&&cardOf(dz)===cardOf(sel)){put(dz,sel);save();return}
+const mt=T.closest('.match-target');if(mt&&sel.classList.contains('match-item')&&cardOf(mt)===cardOf(sel)){assign(mt,sel);save();return}}});
+document.addEventListener('input',e=>{if(e.target.matches('.hint-input input,textarea.idea-box')){const h=e.target.closest('.hint-input');if(h)h.classList.remove('correct','incorrect');save()}});
+document.addEventListener('change',e=>{if(e.target.matches('.select-wrap select')){e.target.classList.remove('correct','incorrect');save()}});
+function clearCard(card){$$('.dz,.hint-input,.option,.match-target,.chip,select',card).forEach(x=>x.classList.remove('correct','incorrect','reveal'));$$('.answer-key',card).forEach(x=>x.remove());card.classList.remove('correct','incorrect','show');const b=$('.btn-showanswers',card);if(b){b.classList.remove('active');b.textContent='👁 Show answers'}}
+const okIn=(val,ans)=>ans.split('|').map(norm).includes(norm(val));
+function evaluate(card){clearCard(card);let c=0,t=0;const k=card.dataset.task;
+if(k==='dragfill')$$('.dz',card).forEach(dz=>{t++;const ch=$('.chip',dz);if(ch&&ch.dataset.word===dz.dataset.answer){dz.classList.add('correct');ch.classList.add('correct');c++}else{dz.classList.add('incorrect');if(ch)ch.classList.add('incorrect')}});
+if(k==='match')$$('.match-target',card).forEach(mt=>{t++;if($('.matched-label',mt).dataset.word===mt.dataset.answer){mt.classList.add('correct');c++}else mt.classList.add('incorrect')});
+if(k==='radio')$$('.sentence[data-answer]',card).forEach(s=>{t++;const o=$('.option.selected',s);if(o&&o.dataset.value===s.dataset.answer){o.classList.add('correct');c++}else if(o)o.classList.add('incorrect')});
+if(k==='typehint')$$('.hint-input',card).forEach(h=>{t++;const i=$('input',h);if(okIn(i.value,i.dataset.answer)){h.classList.add('correct');c++}else h.classList.add('incorrect')});
+if(k==='select')$$('.select-wrap select',card).forEach(s=>{t++;if(s.value===s.dataset.answer){s.classList.add('correct');c++}else s.classList.add('incorrect')});
+results[card.dataset.id]={c,t};card.classList.add(c===t?'correct':'incorrect');const sc=$('.card-score',card);sc.textContent='✓ '+c+' / '+t;sc.className='card-score '+(c===t?'good':'bad');update()}
+function key(txt){const s=document.createElement('span');s.className='answer-key';s.textContent=txt;return s}
+function reveal(card){$$('.answer-key',card).forEach(x=>x.remove());const k=card.dataset.task;
+if(k==='dragfill')$$('.dz',card).forEach(dz=>dz.after(key('✓ '+dz.dataset.answer)));
+if(k==='match')$$('.match-target',card).forEach(mt=>mt.appendChild(key('→ '+mt.dataset.answer)));
+if(k==='radio')$$('.sentence[data-answer]',card).forEach(s=>{const o=$$('.option',s).find(o=>o.dataset.value===s.dataset.answer);if(o)o.classList.add('reveal')});
+if(k==='typehint')$$('.hint-input',card).forEach(h=>h.after(key('✓ '+$('input',h).dataset.answer.split('|')[0])));
+if(k==='select')$$('.select-wrap',card).forEach(w=>w.after(key('✓ '+$('select',w).dataset.answer)));
+card.classList.add('show');const b=$('.btn-showanswers',card);b.classList.add('active');b.textContent='👁 Hide answers'}
+function hide(card){$$('.answer-key',card).forEach(x=>x.remove());$$('.option.reveal',card).forEach(o=>o.classList.remove('reveal'));card.classList.remove('show');const b=$('.btn-showanswers',card);b.classList.remove('active');b.textContent='👁 Show answers'}
+function reset(card){clearCard(card);$$('.dz .chip',card).forEach(back);$$('.option',card).forEach(o=>o.classList.remove('selected'));$$('select',card).forEach(s=>s.value='');$$('.match-target',card).forEach(unmatch);$$('.hint-input input',card).forEach(i=>i.value='');delete results[card.dataset.id];const sc=$('.card-score',card);sc.textContent='';sc.className='card-score';update()}
+function update(){let c=0,t=0;Object.values(results).forEach(r=>{c+=r.c;t+=r.t});$('#scoreBadge').textContent=c+' / '+t;$('#progressFill').style.width=(t?Math.round(c/t*100):0)+'%'}
+const cardById=id=>$('.card[data-id="'+id+'"]');
+$$('.btn-check').forEach(b=>b.addEventListener('click',()=>evaluate(cardById(b.dataset.card))));
+$$('.btn-resetcard').forEach(b=>b.addEventListener('click',()=>{reset(cardById(b.dataset.card));save()}));
+$$('.btn-showanswers').forEach(b=>b.addEventListener('click',()=>{const c=cardById(b.dataset.card);c.classList.contains('show')?hide(c):reveal(c)}));
+const banner=$('#resultBanner'),allBtn=$('#showAllBtn');
+$('#checkBtn').addEventListener('click',()=>{let c=0,t=0;$$('.card[data-task]').forEach(x=>{evaluate(x);c+=results[x.dataset.id].c;t+=results[x.dataset.id].t});const p=t?Math.round(c/t*100):0;
+banner.className='result-banner show '+(p>=90?'excellent':p>=60?'good':'try-again');
+banner.textContent=p>=90?'🎉 Excellent! '+c+'/'+t+' — great work!':p>=60?'👍 Good job! '+c+'/'+t+' — use “Show answers” to see the correct ones.':'💪 Keep going! '+c+'/'+t+' — use “Show answers” to check the correct ones.';banner.scrollIntoView({behavior:'smooth',block:'center'})});
+allBtn.addEventListener('click',()=>{const any=$$('.card.show').length>0;$$('.card[data-task]').forEach(c=>any?hide(c):reveal(c));allBtn.classList.toggle('active',!any);$('.lbl',allBtn).textContent=any?'Show all answers':'Hide all answers'});
+$('#resetBtn').addEventListener('click',()=>{if(!confirm('Reset all answers?'))return;$$('.card[data-task]').forEach(reset);$$('textarea.idea-box').forEach(t=>t.value='');banner.className='result-banner';allBtn.classList.remove('active');$('.lbl',allBtn).textContent='Show all answers';try{localStorage.removeItem(STORE)}catch(e){}});
+$$('.nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})}));
+function collect(){const st={};$$('.card[data-id]').forEach(card=>{const k=card.dataset.task,d={};
+if(k==='dragfill')d.v=$$('.dz',card).map(z=>{const c=$('.chip',z);return c?c.dataset.word:null});
+if(k==='match')d.v=$$('.match-target',card).map(mt=>$('.matched-label',mt).dataset.word||null);
+if(k==='radio')d.v=$$('.sentence[data-answer]',card).map(s=>{const o=$('.option.selected',s);return o?o.dataset.value:null});
+if(k==='typehint')d.v=$$('.hint-input input',card).map(i=>i.value);
+if(k==='select')d.v=$$('.select-wrap select',card).map(s=>s.value);
+st[card.dataset.id]=d});st._ta=$$('textarea.idea-box').map(t=>t.value);return st}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(collect()))}catch(e){}}
+function restore(){let st=null;try{st=JSON.parse(localStorage.getItem(STORE)||'null')}catch(e){}if(!st)return;
+$$('.card[data-id]').forEach(card=>{const d=st[card.dataset.id];if(!d||!Array.isArray(d.v))return;const k=card.dataset.task;
+if(k==='dragfill')$$('.dz',card).forEach((z,i)=>{const w=d.v[i];if(!w)return;const ch=$$('.bank .chip',card).find(c=>c.dataset.word===w);if(ch)put(z,ch)});
+if(k==='match')$$('.match-target',card).forEach((mt,i)=>{const w=d.v[i];if(!w)return;const it=itemOf(card,w);if(it&&!it.classList.contains('matched'))assign(mt,it)});
+if(k==='radio')$$('.sentence[data-answer]',card).forEach((s,i)=>{const o=$$('.option',s).find(o=>o.dataset.value===d.v[i]);if(o)o.classList.add('selected')});
+if(k==='typehint')$$('.hint-input input',card).forEach((inp,i)=>{if(typeof d.v[i]==='string')inp.value=d.v[i]});
+if(k==='select')$$('.select-wrap select',card).forEach((s,i)=>{if(d.v[i])s.value=d.v[i]})});
+if(Array.isArray(st._ta))$$('textarea.idea-box').forEach((t,i)=>{if(typeof st._ta[i]==='string')t.value=st._ta[i]})}
+restore();
+const toast=$('#toast');let tt;
+function say(type,title,msg){clearTimeout(tt);toast.className='toast'+(type==='error'?' error':'');$('#toastTitle').textContent=title;$('#toastMsg').textContent=msg;requestAnimationFrame(()=>toast.classList.add('show'));tt=setTimeout(()=>toast.classList.remove('show'),6000)}
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:-9999px';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e2){return false}}}
+async function submit(btn){const card=btn.closest('.card'),ta=$('textarea',card),txt=ta.value.trim();
+if(!txt){say('error','Nothing to submit','Please write your answer in the box first.');ta.focus();return}
+const title=$('h3',card).textContent.replace(/\s*\(?Optional\)?\s*$/i,'').trim();
+const ok=await copy('Task title: '+title+'\n\nMy answer:\n'+txt);
+say(ok?'success':'error',ok?'Copied!':'Could not copy automatically',ok?'Task title and your answer are in the clipboard. Paste them into the form with Ctrl+V / ⌘+V.':'Please copy your answer manually, then open the form.');
+window.open(btn.dataset.formUrl,'_blank')}
+const END=new Date('2026-12-27T23:59:59');
+function stream(){const ended=new Date()>END;$$('.submit-btn').forEach(b=>{b.disabled=ended;b.onclick=ended?null:()=>submit(b);if(ended)b.textContent='⏰ Submissions for this round are now closed'});$$('.stream-info').forEach(s=>s.classList.toggle('ended',ended))}
+stream();setInterval(stream,36e5);
+})();
+</script></body></html>
